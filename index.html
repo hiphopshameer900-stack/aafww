@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can We Write Us Again?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone-frame" id="phone-frame">
+  <div class="phone-notch">
+    <div class="camera"></div>
+    <div class="speaker"></div>
+  </div>
+  <div class="status-bar">
+    <span id="phone-clock">9:41</span>
+    <div class="status-icons">📶 🔋</div>
+  </div>
+
+  <div id="app">
+
+    <div class="scene active" id="scene-home">
+      <div class="home-clock">
+        <h1 id="widget-time">09:41</h1>
+        <p id="widget-date">Sunday, August 9</p>
+      </div>
+
+      <div class="app-grid">
+        <div class="app-icon-wrapper" onclick="openApp('scene-messages')">
+          <div class="app-icon app-msg">💬</div>
+          <span>Messages</span>
+          <div class="badge">1</div>
+        </div>
+        <div class="app-icon-wrapper" onclick="openApp('scene-photos')">
+          <div class="app-icon app-photos">🖼️</div>
+          <span>Photos</span>
+        </div>
+        <div class="app-icon-wrapper" onclick="openApp('scene-notes')">
+          <div class="app-icon app-notes">📝</div>
+          <span>Perspective</span>
+        </div>
+        <div class="app-icon-wrapper" onclick="openApp('scene-music')">
+          <div class="app-icon app-music">🎵</div>
+          <span>Our Song</span>
+        </div>
+        <div class="app-icon-wrapper" onclick="openApp('scene-memories')">
+          <div class="app-icon app-memories">✨</div>
+          <span>Memories</span>
+        </div>
+        <div class="app-icon-wrapper" onclick="openApp('scene-rebuild')">
+          <div class="app-icon app-rebuild">🌉</div>
+          <span>Rebuild</span>
+        </div>
+        <div class="app-icon-wrapper" onclick="openApp('scene-letter')">
+          <div class="app-icon app-letter">✉️</div>
+          <span>Letter</span>
+        </div>
+        <div class="app-icon-wrapper" onclick="openApp('scene-future')">
+          <div class="app-icon app-future">🌙</div>
+          <span>Chapter 5</span>
+        </div>
+      </div>
+
+      <p class="home-prompt">Tap <strong>Messages</strong> to begin our story</p>
+    </div>
+
+    <div class="scene dark-scene" id="scene-messages">
+      <div class="chat-header">
+        <div class="back-btn" onclick="goToHome()">‹</div>
+        <div class="avatar">❤️</div>
+        <div class="chat-contact">
+          <strong>Ammu</strong>
+          <small id="contact-status">online</small>
+        </div>
+      </div>
+
+      <div class="chat-area" id="chat-area">
+        </div>
+
+      <div class="chat-footer">
+        <button class="btn btn-glow pulse-anim" id="btn-s1" style="display: none;" onclick="openApp('scene-photos')">Next App: Photos 🖼️</button>
+      </div>
+    </div>
+
+    <div class="scene" id="scene-photos">
+      <div class="app-top-bar">
+        <span class="back-btn" onclick="goToHome()">‹ Home</span>
+        <strong>Photos Album</strong>
+      </div>
+      <p class="scene-tag">DAY 1 — BEFORE EVERYTHING</p>
+      <p class="scene-sub">Tap photos to unlock quiet memories of us...</p>
+
+      <div class="grid-memories">
+        <div class="memory-card interactive-card" onclick="showPhotoModal('📸 First Photo', 'I didn\'t know this tiny moment would become one of my favorite memories of us.', 'images/first_photo.jpg')">📸 First Photo</div>
+        <div class="memory-card interactive-card" onclick="showPhotoModal('💬 First Conversation', 'When talking felt effortless and I knew you were someone truly special.', 'images/first_chat.jpg')">💬 First Chat</div>
+        <div class="memory-card interactive-card" onclick="playSong('audio/our_song.mp3', '🎵 Our Song', 'The melody that always brings me right back to the warmth of your smile.')">🎵 Our Song</div>
+        <div class="memory-card interactive-card" onclick="showPhotoModal('😂 Funny Moment', 'Laughing until our stomachs hurt over simple inside jokes.', 'images/funny_moment.jpg')">😂 Shared Laughs</div>
+        <div class="memory-card interactive-card" onclick="showPhotoModal('❤️ Special Moment', 'Quiet moments when I felt truly at home with you.', 'images/special_moment.jpg')">❤️ Special Moment</div>
+        <div class="memory-card interactive-card" onclick="showPhotoModal('🌙 Late Night', 'Staying up late talking about everything and nothing at all.', 'images/late_night.jpg')">🌙 Late Nights</div>
+      </div>
+
+      <button class="btn" onclick="openApp('scene-notes')">Next App: Perspective 📝</button>
+    </div>
+
+    <div class="scene dark-scene" id="scene-notes">
+      <div class="app-top-bar">
+        <span class="back-btn" onclick="goToHome()">‹ Home</span>
+        <strong>Personal Notes</strong>
+      </div>
+      <p class="scene-tag">HER PERSPECTIVE & MY REFLECTION</p>
+      
+      <div class="her-world">
+        <div class="avatar-alone pulse-soft">👧🏻</div>
+        <div class="silent-text" id="her-thought-box">Opening notes...</div>
+        <p class="her-subtext" id="her-subtext"></p>
+      </div>
+
+      <div class="chairs-container" style="margin-top: 15px;">
+        <div class="chair-box active-chair" id="chair-me">
+          <span class="chair-icon">🪑</span>
+          <strong>ME</strong>
+        </div>
+        <div class="chair-box" id="chair-you">
+          <span class="chair-icon">🪑</span>
+          <strong>YOU</strong>
+        </div>
+      </div>
+      <p class="chair-question" id="chair-q">"I focused on explaining myself, when I should have listened to your heart first."</p>
+
+      <div class="chair-actions">
+        <button class="btn btn-secondary" id="btn-switch-chair" onclick="switchChairs()">Switch Chair</button>
+        <button class="btn btn-glow" id="btn-s5-next" style="display: none;" onclick="openApp('scene-music')">Next App: Music 🎵</button>
+      </div>
+    </div>
+
+    <div class="scene" id="scene-music">
+      <div class="app-top-bar">
+        <span class="back-btn" onclick="goToHome()">‹ Home</span>
+        <strong>Music Player</strong>
+      </div>
+      <div class="now-playing-card">
+        <div class="music-disc pulse-soft">🎵</div>
+        <h4>Now Playing: Our Future</h4>
+        <p style="font-size: 11px; color: #888;">Track 05 — Things That Will Never Happen Again</p>
+      </div>
+
+      <div class="box-items">
+        <div class="box-item"><strong>🤍 HONEST COMMUNICATION:</strong> No hiding, no defense. Just true openness.</div>
+        <div class="box-item"><strong>🫶 PATIENCE FIRST:</strong> Listening when you're hurt without arguing back.</div>
+        <div class="box-item"><strong>🗣️ TRUST & SAFETY:</strong> Making sure you feel respected and secure every day.</div>
+        <div class="box-item"><strong>🌙 LEARNING FROM YESTERDAY:</strong> Past errors stay in the past; they will not repeat.</div>
+      </div>
+
+      <button class="btn" onclick="openApp('scene-memories')">Next App: Memories ✨</button>
+    </div>
+
+    <div class="scene" id="scene-memories">
+      <div class="app-top-bar">
+        <span class="back-btn" onclick="goToHome()">‹ Home</span>
+        <strong>Memories Vault</strong>
+      </div>
+      <p class="scene-tag">WHAT I MISS MOST</p>
+
+      <div class="grid-memories">
+        <div class="memory-card interactive-card" onclick="showModal('💬 Easy Talks', 'The comfort of sharing everything without any hesitation.')">💬 Easy Talks</div>
+        <div class="memory-card interactive-card" onclick="showModal('😂 Your Smile', 'Your adorable laugh that turns any bad day around.')">😂 Your Smile</div>
+        <div class="memory-card interactive-card" onclick="showModal('😊 True Peace', 'Feeling grounded just knowing you are by my side.')">😊 True Peace</div>
+        <div class="memory-card interactive-card" onclick="showModal('🔐 Deep Trust', 'The quiet bond we nurtured step by step.')">🔐 Deep Trust</div>
+        <div class="memory-card interactive-card" onclick="showModal('☕ Warmth', 'Simple moments that meant the entire world to me.')">☕ Simple Warmth</div>
+        <div class="memory-card interactive-card" onclick="showModal('👤 My Person', 'Knowing in my heart that you are my person.')">👤 My Person</div>
+      </div>
+
+      <p class="note-text">“I don't just miss memories. I miss YOU, Ammu. Trust me, I truly do.”</p>
+      <button class="btn" onclick="openApp('scene-rebuild')">Next App: Rebuild 🌉</button>
+    </div>
+
+    <div class="scene" id="scene-rebuild">
+      <div class="app-top-bar">
+        <span class="back-btn" onclick="goToHome()">‹ Home</span>
+        <strong>Rebuild App</strong>
+      </div>
+      <div class="bridge-container">
+        <div class="side-label">PAST LESSONS</div>
+        <div class="bridge-path" id="bridge-path">
+          <span class="bridge-piece">TRUST</span>
+          <span class="bridge-piece">CARE</span>
+          <span class="bridge-piece">LOVE</span>
+        </div>
+        <div class="side-label">NEW START</div>
+      </div>
+      <p class="note-text">“We don't go back to the past. We build a healthier, better version together.”</p>
+      
+      <button class="btn btn-glow" id="btn-build" onclick="buildBridge(this)">Build Step-by-Step 🌉</button>
+      <button class="btn" id="btn-s8-next" style="display: none;" onclick="openApp('scene-letter')">Next App: Letter ✉️</button>
+    </div>
+
+    <div class="scene" id="scene-letter">
+      <div class="app-top-bar">
+        <span class="back-btn" onclick="goToHome()">‹ Home</span>
+        <strong>Letter App</strong>
+      </div>
+      <div class="letter-envelope interactive-card" onclick="openLetter(event)">
+        <span>✉️ For My Ammu</span>
+        <p style="font-size: 11px; color: #888; margin-top: 6px;">(Tap to read my open heart)</p>
+      </div>
+      <button class="btn btn-glow" id="btn-s9-next" style="display: none; margin-top: 20px;" onclick="openApp('scene-future')">Final App: Chapter 5 🌙</button>
+    </div>
+
+    <div class="scene dark-scene" id="scene-future">
+      <div class="app-top-bar">
+        <span class="back-btn" onclick="goToHome()">‹ Home</span>
+        <strong>Chapter 5</strong>
+      </div>
+      <div class="sky-background">
+        <div class="moon pulse-soft">🌙</div>
+      </div>
+      <h3 style="color: #fff; margin-bottom: 6px;">CHAPTER 5 — STARTING AGAIN</h3>
+      <p style="font-size: 13px; color: #aaa; margin-bottom: 16px;">“This page is waiting for your hand in mine.”</p>
+
+      <div class="personal-ending" id="personal-ending" style="display: none;">
+        <p>“Same hearts. Stronger trust. Better listening. Complete honesty. Eternal care.”</p>
+        <br>
+        <p class="highlight-text">Come back to me, my Ammu.</p>
+        <p>Trust me, this won't happen again. Let's rediscover our smiles and build a safe, happy world together. I promise to take care of us forever.</p>
+        <p class="highlight-text">I love you endlessly. ❤️</p>
+        <br>
+        <button class="btn btn-glow" onclick="spawnHeartParticles(event); alert('Thank you for walking through this journey with me ❤️');">💗 START OUR NEW CHAPTER TOGETHER</button>
+      </div>
+
+      <button class="btn btn-glow pulse-anim" id="btn-start-again" onclick="triggerChapter5(event)">♡ LET'S WRITE US AGAIN</button>
+    </div>
+
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <h4 id="modal-title" style="margin-bottom: 8px;"></h4>
+        <div id="modal-body" style="font-size: 13px; color: #ccc; margin-bottom: 16px; text-align: left; line-height: 1.5;"></div>
+        <button class="btn btn-secondary" style="padding: 6px 16px; font-size: 12px;" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+
+  </div>
+
+  <audio id="background-audio"></audio>
+
+  <div class="home-bar" onclick="goToHome()"></div>
+</div>
+
+<script src="script.js"></script>
+</body><div class="memory-card interactive-card" onclick="playSong('audio/your_song_name.mp3', '🎵 Our Song', 'This melody always reminds me of you.')">🎵 Our Song</div>
+<div class="memory-card interactive-card" onclick="showPhotoModal('📸 First Photo', 'Your personal text here...', 'images/your_picture_name.jpg')">📸 First Photo</div>
+<div class="scene dark-scene" id="scene-future">
+      <div class="app-top-bar">
+        <span class="back-btn" onclick="goToHome()">‹ Home</span>
+        <strong>Chapter 5</strong>
+      </div>
+      <div class="sky-background">
+        <div class="moon pulse-soft">🌙</div>
+      </div>
+      <h3 style="color: #fff; margin-bottom: 6px;">CHAPTER 5 — STARTING AGAIN</h3>
+      <p style="font-size: 13px; color: #aaa; margin-bottom: 16px;">“This page is waiting for your hand in mine, my thango.”</p>
+
+      <div class="personal-ending" id="personal-ending" style="display: none;">
+        <p>“Same hearts. Stronger trust. Better listening. Complete honesty.”</p>
+        <br>
+        <p class="highlight-text">Enimey nala pathupen di mah.</p>
+        <p>Trust me, bujuks, this won't happen again. Let me take care of my kutty tiger forever.</p>
+        <p class="highlight-text">Kutty vaa ma thirupi restartt pani happy irupom di mah!</p>
+        <p class="highlight-text" style="margin-top: 8px;">Love u da kutty tiger. ❤️</p>
+        <br>
+        <button class="btn btn-glow" onclick="spawnHeartParticles(event); alert('Love u da kutty tiger ❤️');">💗 START OUR NEW CHAPTER TOGETHER</button>
+      </div>
+
+      <button class="btn btn-glow pulse-anim" id="btn-start-again" onclick="triggerChapter5(event)">♡ LET'S WRITE US AGAIN</button>
+    </div>
+</html><div class="memory-card interactive-card" onclick="playSong('audio/your_song_name.mp3', '🎵 Our Song', 'This melody always reminds me of you.')">🎵 Our Song</div>
